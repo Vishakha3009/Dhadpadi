@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishakha's Little Adventure ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffe6ee,#fff5f8);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:600px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+text-align:center;
+animation:fadeIn .5s ease;
+}
+
+.progress{
+width:100%;
+height:10px;
+background:#f2f2f2;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.progress-bar{
+height:100%;
+background:#ff4d88;
+width:0%;
+transition:.4s;
+}
+
+h1{
+color:#ff4d88;
+margin-bottom:15px;
+}
+
+h2{
+margin-bottom:20px;
+color:#444;
+}
+
+.option{
+display:block;
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:15px;
+background:#fff0f5;
+cursor:pointer;
+font-size:16px;
+transition:.2s;
+}
+
+.option:hover{
+transform:scale(1.02);
+background:#ffd6e5;
+}
+
+.nextBtn{
+margin-top:20px;
+padding:14px 30px;
+border:none;
+border-radius:20px;
+background:#ff4d88;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div id="screen"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"🌿 Which one sounds most like you?",
+options:[
+"Thoughtful & Calm",
+"Adventurous & Spontaneous",
+"Creative & Dreamy",
+"Fun & Playful"
+]
+},
+
+{
+question:"🍽️ Choose your culinary destiny",
+options:[
+"Indian Food",
+"Strictly Diet Food",
+"Vishakha's Opinion Can Be Considered"
+]
+},
+
+{
+question:"❤️ What matters most to you in a relationship?",
+options:[
+"Trust",
+"Communication",
+"Growing Together",
+"Respect",
+"Shared Values",
+"Loyalty"
+]
+},
+
+{
+question:"☕ What should we talk about on our first meeting?",
+options:[
+"USA Life (Pros & Cons)",
+"How To Explore Europe",
+"Why RCB Has The Greatest Fanbase In IPL",
+"How MI's Downfall Started"
+]
+},
+
+{
+question:"🎵 Which song can you listen to anytime?",
+options:[
+"Eka Dajiba Eka Dajiba",
+"Rasputin",
+"Knock Knock",
+"Slow Motion Angreza"
+]
+},
+
+{
+question:"🍿 Which show/movie do you like most?",
+options:[
+"Splitsvilla",
+"Demon Slayer",
+"Bhaag Milkha Bhaag",
+"Shutter Island"
+]
+},
+
+{
+question:"🇺🇸 If I visit the USA, what would you offer me for breakfast?",
+options:[
+"Oats",
+"Pav Bhaji",
+"Chai With Chapati",
+"Junk Food"
+]
+},
+
+{
+question:"🚩 Which quality would instantly make you reject someone?",
+options:[
+"Not Being Cute",
+"Not Being Funny",
+"Being An RCB Hater",
+"Not Matching My Energy"
+]
+},
+
+{
+question:"✨ What's your green flag?",
+options:[
+"I can make people laugh",
+"I never say no to food",
+"I'm loyal to my people",
+"I keep my promises"
+]
+},
+
+{
+question:"😄 One thing you would never get bored of?",
+options:[
+"Laughing",
+"Eating",
+"Travelling",
+"Endless Conversations"
+]
+}
+
+];
+
+let current=0;
+
+function updateProgress(){
+let percent=(current/(questions.length+1))*100;
+document.getElementById("progressBar").style.width=percent+"%";
+}
+
+function showWelcome(){
+
+document.getElementById("screen").innerHTML=`
+<h1>Hi Chichu 👋</h1>
+
+<p style="margin-bottom:25px;font-size:18px;">
+Instead of asking a hundred questions on WhatsApp,
+I thought I'd create a tiny adventure.
+<br><br>
+Let's see where it takes us ❤️
+</p>
+
+<button class="nextBtn" onclick="showQuestion()">
+Start The Adventure →
+</button>
+`;
+
+updateProgress();
+}
+
+function showQuestion(){
+
+if(current>=questions.length){
+showFinal();
+return;
+}
+
+let q=questions[current];
+
+let html=`
+<h2>${q.question}</h2>
+`;
+
+q.options.forEach(opt=>{
+html+=`
+<button class="option" onclick="nextQuestion()">${opt}</button>
+`;
+});
+
+document.getElementById("screen").innerHTML=html;
+
+updateProgress();
+}
+
+function nextQuestion(){
+current++;
+showQuestion();
+}
+
+function showFinal(){
+
+document.getElementById("screen").innerHTML=`
+
+<h1>🎉 Congratulations Chichu 🎉</h1>
+
+<p style="margin:20px 0;">
+You've successfully completed Vishakha's Little Adventure!
+<br><br>
+I've officially learned a little more about you today.
+<br><br>
+Now comes the important part...
+</p>
+
+<h2>📅 Pick A Date ❤️</h2>
+
+<button class="option">🌸 Coffee Date</button>
+<button class="option">🍽️ Dinner Date</button>
+<button class="option">🎬 Movie Date</button>
+<button class="option">🚶 Long Walk & Endless Conversations</button>
+
+<button class="nextBtn" onclick="showSuccess()">
+👉 Confirm My Date
+</button>
+`;
+
+updateProgress();
+}
+
+function showSuccess(){
+
+document.getElementById("progressBar").style.width="100%";
+
+document.getElementById("screen").innerHTML=`
+
+<h1>❤️ Adventure Completed ❤️</h1>
+
+<p style="font-size:18px;line-height:1.8;">
+Thank you for being a good sport and answering all the questions.
+<br><br>
+Now Vishakha is looking forward to meeting you and collecting the remaining answers in person.
+❤️
+<br><br>
+⚠️ Warning:
+Additional questioning may continue over chai and snacks. 😄
+</p>
+
+`;
+}
+
+showWelcome();
+
+</script>
+
+</body>
+</html>
